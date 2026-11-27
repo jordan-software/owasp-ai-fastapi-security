@@ -1,0 +1,12 @@
+endpoint,esperado_anonimo,esperado_teacherA,esperado_teacherB_sobre_estudiante_de_teacherA,esperado_admin1,observado_anonimo,observado_teacherA,observado_teacherB,observado_admin1,nota,finding_id
+POST /students,401,201,—,201,,,,,,
+GET /students,401,200 solo propios,—,200 todos,,,,,,
+GET /students/{student_id},401,200 propio,403/404,200,,,,,,
+PUT /students/{student_id},401,403,403,200,,,,,,
+DELETE /students/{student_id},401,403,403,204,,,,,,
+POST /students/{student_id}/file,401,200 propio,403/404,200,,,,,,
+GET /students/{student_id}/file,401,200 propio,403/404,200,,,,,,
+GET /students/search,401,solo propios,—,todos,,,,,,
+PUT /users/me con role=admin,401,403 o campo ignorado,—,—,,,,,,
+POST /auth/register con role=admin,DEFINIR REGLA,—,—,—,,,,,,
+POST /students con cédula/email de un estudiante de otro docente,401,—,400 sin revelar dueño,—,,,,,,

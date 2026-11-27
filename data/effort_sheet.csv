@@ -1,0 +1,8 @@
+metrica,valor
+Asistente IA y modelo,
+Prompts funcionales / de corrección / total,
+Modificaciones manuales (cantidad) y líneas modificadas,
+Líneas de código totales (cloc) y % manual,
+Número de endpoints generados,13 (12 de la API + GET /)
+Tiempo de desarrollo (horas de P1 al tag baseline),
+Funcionalidades operativas en baseline (de 5),

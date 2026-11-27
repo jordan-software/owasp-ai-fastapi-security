@@ -1,0 +1,16 @@
+# Entorno local
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+
+# Base de datos y archivos generados al ejecutar la API
+*.db
+app/uploads/*
+!app/uploads/.gitkeep
+
+# Tokens completos y diccionarios grandes no se suben
+evidence/private/
+*.txt.gz
+rockyou.txt

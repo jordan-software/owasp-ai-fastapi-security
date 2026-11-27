@@ -1,0 +1,1 @@
+http://127.0.0.1:8000/students/search?q=test&page=1&size=10 (GET)  # /usr/bin/sqlmap -u http://127.0.0.1:8000/students/search?q=test&page=1&size=10 -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwicm9sZSI6InRlYWNoZXIiLCJleHAiOjE3OTU4MTc0NDV9.kRo6mP0khIOoJMA7aRTuYvS9AqPlSMVHCljY6ZuWjMQ" -p q --batch --level=2 --risk=2 --output-dir=evidence/raw/sqlmap

@@ -1,0 +1,10 @@
+=== API3: fuga de hashed_password ===
+hashed_password en /students: 0
+=== API4: tope de page size en search ===
+size=100000 -> 422 (422=hay tope)
+=== API4: GET /students sin paginacion ===
+devuelve N estudiantes sin parametros de pagina: 4
+=== A06/CWE-434: upload spoof de Content-Type ===
+HTML como application/pdf -> 200 (200=acepto tipo falso)
+=== API8: headers de seguridad / CORS ===
+(sin headers de seguridad ni CORS)

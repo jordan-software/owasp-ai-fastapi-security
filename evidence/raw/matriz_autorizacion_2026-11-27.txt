@@ -1,0 +1,16 @@
+teacherA: [1, 2, 3]  teacherB: [4, 5, 6]
+ENDPOINT                                       | anon  tA  tB  adm | esperado
+----------------------------------------------------------------------------------------------------
+GET /students                                  |  401  200  200  200 | 401/200/200/200
+GET /students/1 (de A)                         |  401  200  404  200 | 401/200/404/200
+GET /students/search?q=a                       |  401  200  200  200 | 401/200/200/200
+PUT /students/1                                |  401  403  403  200 | 401/403/403/200
+POST /students                                 |  401  201  201  201 | 401/201/201/201
+POST /auth/register role=admin (anon)          |  201    -    -    - | 201 => BFLA
+
+--- Puntuales ---
+BOLA teacherB GET /students/1 -> 404 (404=protegido)
+BFLA teacherA DELETE /students/1 -> 403 (403=protegido)
+Oraculo cedula (teacherB usa cedula de A) -> 400 {"detail":"Ya existe un estudiante con esa cédula"}
+Impacto BFLA: intruso admin DELETE /students/6 -> 204 (204=borro datos ajenos)
+Rol teacherA tras PUT role=admin -> teacher
